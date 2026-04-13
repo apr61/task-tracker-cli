@@ -33,7 +33,7 @@ int main(int argc, char ** argv)
 	std::string action = "";
 	std::string description = "";
 	std::string task_id = "";
-	taskStatus_t queryTaskStatus = taskStatus_t::TODO;
+	TaskStatus_t queryTaskStatus = TaskStatus_t::TODO;
 
 	if(strcmp("add", argv[1]) == 0 && argc == 3)
 	{
@@ -71,15 +71,15 @@ int main(int argc, char ** argv)
 
 		if(strcmp(argv[2], "done") == 0)
 		{
-			queryTaskStatus = taskStatus_t::DONE;
+			queryTaskStatus = TaskStatus_t::DONE;
 		}
 		else if(strcmp(argv[2], "in-progress") == 0)
 		{
-			queryTaskStatus = taskStatus_t::IN_PROGESS;
+			queryTaskStatus = TaskStatus_t::IN_PROGESS;
 		}
 		else if(strcmp(argv[2], "todo") == 0)
 		{
-			queryTaskStatus = taskStatus_t::TODO;
+			queryTaskStatus = TaskStatus_t::TODO;
 		}
 		else
 		{

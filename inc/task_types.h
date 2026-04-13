@@ -4,21 +4,21 @@
 
 #include <string>
 
-enum class taskStatus_t{
+enum class TaskStatus_t{
 	TODO = 1,
 	IN_PROGESS,
 	DONE
 };
 
-struct{
-	int id;
+struct Task_t{
+	std::string id;
 	std::string description;
-	taskStatus_t status;
+	TaskStatus_t status;
 	std::string createdAt;
 	std::string updatedAt;
-} task_t;
+};
 
-enum class taskError_t{
+enum class TaskError_t{
 	E_OK = 0,
 	E_FAILURE
 };

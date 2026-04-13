@@ -9,12 +9,15 @@ public:
 	Task();
 	~Task();
 
-	taskError_t addTask(std::string description);
-	taskError_t updateTask(int id, std::string description);
-	taskError_t deleteTask(int id);
+	TaskError_t addTask(std::string description);
+	TaskError_t updateTask(int id, std::string description);
+	TaskError_t deleteTask(int id);
 
 	void listAllTasks();
-	void listAllTasks(taskStatus_t taskStatus);
+	void listAllTasks(TaskStatus_t taskStatus);
+
+	static std::string taskStatusStr(const TaskStatus_t & taskStatus);
+	static TaskStatus_t taskStatusStrToEnum(const std::string & taskStatus);
 };
 
 #endif /* TASK_H */
