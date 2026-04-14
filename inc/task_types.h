@@ -11,7 +11,7 @@ enum class TaskStatus_t{
 };
 
 struct Task_t{
-	std::string id;
+	int id;
 	std::string description;
 	TaskStatus_t status;
 	std::string createdAt;

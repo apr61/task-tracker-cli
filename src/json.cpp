@@ -1,6 +1,7 @@
 
 #include "json.h"
 #include <sstream>
+#include <iostream>
 #include "task.h"
 
 Json::Json()
@@ -9,6 +10,23 @@ Json::Json()
 
 Json::~Json()
 {   
+}
+
+int convertStrToInt(std::string value)
+{
+    int num = 1;
+    try{
+        num = std::stoi(value);
+    }
+    catch(const std::invalid_argument& e)
+    {
+        std::cout << "[" << __FUNCTION__ << "] :: Caught invalid argument exception while converting string to int" << e.what() << std::endl;
+    }
+    catch (const std::exception& e)
+    {
+        std::cout << "[" << __FUNCTION__ << "] :: Caught exception while converting string to int" << e.what() << std::endl;
+    }
+    return num;
 }
 
 std::string Json::convertTaskToJson(const Task_t & task)
@@ -51,7 +69,7 @@ std::string Json::convertTaskToJsonStr(const std::vector<Task_t> & tasks)
 
 void Json::convertJsonStrToTasks(std::string jsonStr, std::vector<Task_t> & tasks)
 {
-    Task_t taskFromJson = {"", "", TaskStatus_t::TODO, "", ""};
+    Task_t taskFromJson = {0, "", TaskStatus_t::TODO, "", ""};
     
     bool keyCompleted = false;
     bool inQuotes = false;
@@ -81,7 +99,7 @@ void Json::convertJsonStrToTasks(std::string jsonStr, std::vector<Task_t> & task
             inJsonOb = false;
             
             tasks.push_back(taskFromJson);
-            taskFromJson = {"", "", TaskStatus_t::TODO, "", ""};
+            taskFromJson = {0, "", TaskStatus_t::TODO, "", ""};
         }
         
         if(inJsonOb && gotKey && gotValue)
@@ -89,7 +107,7 @@ void Json::convertJsonStrToTasks(std::string jsonStr, std::vector<Task_t> & task
             
             if(key == "id")
             {
-                taskFromJson.id = value;
+                taskFromJson.id = convertStrToInt(value);
             }
             else if(key == "description")
             {

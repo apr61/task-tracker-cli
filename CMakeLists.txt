@@ -5,6 +5,7 @@ set(${PROJECT_NAME}_SRC_FILES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/task.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/json.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/fileSystem.cpp
 )
 
 include_directories(
