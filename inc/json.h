@@ -16,6 +16,7 @@ public:
 
     std::string convertTaskToJsonStr(const std::vector<Task_t> & tasks);
     void convertJsonStrToTasks(std::string jsonStr, std::vector<Task_t> & tasks);
+    static int convertStrToInt(std::string value);
 };
 
 

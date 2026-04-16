@@ -12,7 +12,7 @@ Json::~Json()
 {   
 }
 
-int convertStrToInt(std::string value)
+int Json::convertStrToInt(std::string value)
 {
     int num = 1;
     try{
@@ -107,7 +107,7 @@ void Json::convertJsonStrToTasks(std::string jsonStr, std::vector<Task_t> & task
             
             if(key == "id")
             {
-                taskFromJson.id = convertStrToInt(value);
+                taskFromJson.id = Json::convertStrToInt(value);
             }
             else if(key == "description")
             {

@@ -3,6 +3,9 @@
 #include <iostream>
 #include "task.h"
 #include <cstring>
+#include "taskOrchestrator.h"
+
+const std::string TASK_FILE_NAME = "./mytasks.json";
 
 void printHelp()
 {
@@ -30,56 +33,53 @@ int main(int argc, char ** argv)
 
 	bool canPrintHelp = false;
 
-	std::string action = "";
+	TaskOrchestratorActions_t action = TaskOrchestratorActions_t::NONE;
 	std::string description = "";
 	std::string task_id = "";
-	TaskStatus_t queryTaskStatus = TaskStatus_t::TODO;
 
 	if(strcmp("add", argv[1]) == 0 && argc == 3)
 	{
-		action = "add";
+		action = TaskOrchestratorActions_t::ADD_TASK;
 		description = argv[2];
 	}
 	else if(strcmp("update", argv[1]) == 0 && argc == 4)
 	{
-		action = "update";
+		action = TaskOrchestratorActions_t::UPDATE_TASK;
 		task_id = argv[2];
 		description = argv[3];
 	}
 	else if(strcmp("delete", argv[1]) == 0 && argc == 3)
 	{
-		action = "delete";
+		action = TaskOrchestratorActions_t::DELETE_TASK;
 		task_id = argv[2];
 	}
 	else if(strcmp("mark-in-progress", argv[1]) == 0 && argc == 3)
 	{
-		action = "mark-in-progress";
+		action = TaskOrchestratorActions_t::MARK_TASK_IN_PROGRESS;
 		task_id = argv[2];
 	}
 	else if(strcmp("mark-done", argv[1]) == 0 && argc == 3)
 	{
-		action = "mark-done";
+		action = TaskOrchestratorActions_t::MARK_TASK_DONE;
 		task_id = argv[2];
 	}
 	else if(strcmp("list", argv[1]) == 0 && argc == 2)
 	{
-		action = "list-all";
+		action = TaskOrchestratorActions_t::LIST_ALL_TASKS;
 	}
 	else if(strcmp("list", argv[1]) == 0 && argc == 3)
 	{
-		action = "list";
-
 		if(strcmp(argv[2], "done") == 0)
 		{
-			queryTaskStatus = TaskStatus_t::DONE;
+			action = TaskOrchestratorActions_t::LIST_DONE_TASKS;
 		}
 		else if(strcmp(argv[2], "in-progress") == 0)
 		{
-			queryTaskStatus = TaskStatus_t::IN_PROGESS;
+			action = TaskOrchestratorActions_t::LIST_IN_PROGESS_TASKS;
 		}
 		else if(strcmp(argv[2], "todo") == 0)
 		{
-			queryTaskStatus = TaskStatus_t::TODO;
+			action = TaskOrchestratorActions_t::LIST_TODO_TASKS;
 		}
 		else
 		{
@@ -93,10 +93,11 @@ int main(int argc, char ** argv)
 
 	if(!canPrintHelp)
 	{	
-		std::cout << "action :: " << action << std::endl;
-		std::cout << "description :: " << description << std::endl;
-		std::cout << "task_id :: " << task_id << std::endl;
-		std::cout << "queryTaskStatus :: " << static_cast<int>(queryTaskStatus) << std::endl;
+		TaskOrchestrator taskOrchestrator(TASK_FILE_NAME);
+
+		taskOrchestrator.start();
+
+		taskOrchestrator.executeCommand(task_id, action, description);
 	}
 	else
 	{

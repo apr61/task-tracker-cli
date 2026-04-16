@@ -4,15 +4,14 @@
 #include <sstream>
 #include <ctime>
 #include <iomanip>
+#include <vector>
 
 Task::Task()
 {
-    std::cout << "Enter Task::Task()" << std::endl;
 }
 
 Task::~Task()
 {
-    std::cout << "Enter Task::~Task()" << std::endl;
 }
 
 std::string getCurrentTimeStr()
@@ -61,6 +60,27 @@ TaskError_t Task::updateTask(int id, std::string description)
     return ret;
 }
 
+TaskError_t Task::updateTask(int id, TaskStatus_t newTaskStatus)
+{
+    TaskError_t ret = TaskError_t::E_FAILURE;
+
+    auto taskItr = m_tasks.find(id);
+
+    if(taskItr == m_tasks.end())
+    {
+        std::cout << "[" << __FUNCTION__ << "] :: Task with ID " << id << " is not available" << std::endl;
+    }
+    else
+    {
+        taskItr->second.status = newTaskStatus;
+        taskItr->second.updatedAt = getCurrentTimeStr();
+        std::cout << "Task updated successfully with (ID: " << id << ")" << std::endl;
+        ret = TaskError_t::E_OK;
+    }
+
+    return ret;
+}
+
 TaskError_t Task::deleteTask(int id)
 {
     TaskError_t ret = TaskError_t::E_FAILURE;
@@ -83,30 +103,76 @@ TaskError_t Task::deleteTask(int id)
 
 void Task::listAllTasks()
 {
-    for(const auto & t : m_tasks)
+    if(m_tasks.size() == 0)
     {
-        std::cout << "ID: " << t.second.id;
-        std::cout << ", Description: " << t.second.description;
-        std::cout << ", Status: " << Task::taskStatusStr(t.second.status);
-        std::cout << ", Created At: " << t.second.createdAt;
-        std::cout << ", Updated At: " << t.second.updatedAt << std::endl;
+        std::cout << "LIST_ALL_TASKS :: no tasks available" << std::endl;
+    }
+    else
+    {
+        for(const auto & t : m_tasks)
+        {
+            printTask(t.second);
+        }
     }
 }
 
 
 void Task::listAllTasks(TaskStatus_t taskStatus)
 {
+    int tasksCount = 0;
+
     for(const auto & t : m_tasks)
     {
         if(taskStatus == t.second.status)
         {
-            std::cout << "ID: " << t.second.id;
-            std::cout << ", Description: " << t.second.description;
-            std::cout << ", Status: " << Task::taskStatusStr(t.second.status);
-            std::cout << ", Created At: " << t.second.createdAt;
-            std::cout << ", Updated At: " << t.second.updatedAt << std::endl;
+            tasksCount++;
+            printTask(t.second);           
         }
     }
+
+    if(tasksCount == 0)
+    {
+        std::cout << "LIST_ALL_TASKS :: no " << Task::taskStatusStr(taskStatus) << " tasks available..." << std::endl; 
+    }
+}
+
+void Task::addTasks(const std::vector<Task_t> & tasks)
+{
+    for(auto task : tasks)
+    {
+        auto taskItr = m_tasks.find(task.id);
+
+        if(taskItr != m_tasks.end())
+        {
+            taskItr->second = task;
+        }
+        else
+        {
+            m_tasks.insert({task.id, task});
+        }
+    }
+}
+
+const std::vector<Task_t> Task::getAllTasks() const
+{
+    std::vector<Task_t> tasks_arr = {};
+
+    for(auto & task : m_tasks)
+    {
+        tasks_arr.push_back(task.second);
+    }
+
+
+    return tasks_arr;
+}
+
+void Task::printTask(const Task_t & task)
+{
+    std::cout << "ID: " << task.id;
+    std::cout << ", Description: " << task.description;
+    std::cout << ", Status: " << Task::taskStatusStr(task.status);
+    std::cout << ", Created At: " << task.createdAt;
+    std::cout << ", Updated At: " << task.updatedAt << std::endl;
 }
 
 void Task::getLastTaskId(int & taskId)

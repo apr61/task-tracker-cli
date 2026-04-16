@@ -64,14 +64,24 @@ bool FileSystem::readFromFile(std::string & data, size_t & data_len)
         }
         else
         {    
-            std::cout << "Read " << m_fileStream.gcount() << " from the file " << m_fileName << std::endl;
-            
             data = buffer.data();
             data_len = totalBytes;
             res = true;
         }
 
         m_fileStream.close();
+    }
+
+    return res;
+}
+
+bool FileSystem::fileExists()
+{
+    bool res = false;
+
+    if(m_fileStream.good())
+    {
+        res = true;
     }
 
     return res;
